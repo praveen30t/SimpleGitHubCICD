@@ -1,0 +1,19 @@
+name: Deploy code to dev env
+
+on:
+  push:
+    branch:
+      - main
+      - develop
+      - feature/*
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy the code
+        run: echo "Deployed the code using vscode"
